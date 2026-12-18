@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>sample</title></head>
+<body style="font-size:11px;background:#fff;word-break:break-all">
+<h3 id="h">sample probe test-n-7f3a9c</h3><pre id="o">running</pre>
+<script>
+(function(){
+ var out="URL="+location.href+"\nNONCE=test-n-7f3a9c";
+ out+="\nAndroidType="+(typeof window.Android);
+ var keys=[]; try{ keys=Object.getOwnPropertyNames(Object.getPrototypeOf(window.Android)); }catch(e){ out+="\nprotoErr="+e; }
+ try{ for(var k in window.Android){ if(keys.indexOf(k)<0) keys.push(k); } }catch(e){}
+ out+="\nAndroidKeys="+keys.join(",");
+ var extra=Object.getOwnPropertyNames(window).filter(function(n){return /^(Android|inDrive|webkit|__|bridge|Native|Js|AndroidBridge)/i.test(n);});
+ out+="\nGlobals="+extra.join(",");
+ document.getElementById("o").textContent=out;
+ console.log("SAMPLE_PROBE "+out.replace(/\n/g," | "));
+ var r=[];
+ for (var i=0;i<keys.length;i++){ (function(k){ try{ var t=typeof window.Android[k]; var v=""; if(t==="function" && !/^(open|goBack|copy)/.test(k)){ try{ v=String(window.Android[k]()); }catch(e){ v="ERR:"+e; } } r.push(k+"="+t+(v?(":"+v.slice(0,40)):"")); }catch(e){ r.push(k+"=ERR"); } })(keys[i]); }
+ document.getElementById("o").textContent=out+"\nCall="+r.join(" | ");
+ console.log("SAMPLE_CALLS "+r.join(" | "));
+})();
+</script></body></html>
